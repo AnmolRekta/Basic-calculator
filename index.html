@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Calculator v6.0</title>
+    <meta name="description" content="A high-performance, responsive calculator with glassmorphism design.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+    
+    <div class="container" id="appContainer">
+        <div class="calculator-card">
+            
+            <header class="calc-header">
+                <button class="icon-btn theme-toggle" id="themeToggle" title="Switch Theme">
+                    <span class="icon">🌙</span>
+                </button>
+                
+                <div class="header-right">
+                    <div class="history-trigger-wrapper">
+                        <button class="icon-btn history-btn" id="historyTrigger" title="Open Time Machine">
+                            📜
+                        </button>
+                    </div>
+                    <div class="memory-badge" id="memoryBadge" title="Value stored in memory">M</div>
+                </div>
+            </header>
+            
+            <div class="calc-display">
+                <div class="notification-bar">
+                    <span id="notificationText" class="notification-text"></span>
+                </div>
+                
+                <div class="expression" id="prevOperand"></div>
+                <div class="result" id="currOperand">0</div>
+            </div>
+            
+            <div class="calc-keypad">
+                <button class="btn btn-memory" data-action="mem-clear">MC</button>
+                <button class="btn btn-memory" data-action="mem-recall">MR</button>
+                <button class="btn btn-memory" data-action="mem-add">M+</button>
+                <button class="btn btn-memory" data-action="mem-sub">M−</button>
+                
+                <button class="btn btn-func" data-action="clear">AC</button>
+                <button class="btn btn-func" data-action="delete">⌫</button>
+                <button class="btn btn-func" data-action="percent">%</button>
+                <button class="btn btn-op" data-action="divide">÷</button>
+                
+                <button class="btn btn-num" data-val="7">7</button>
+                <button class="btn btn-num" data-val="8">8</button>
+                <button class="btn btn-num" data-val="9">9</button>
+                <button class="btn btn-op" data-action="multiply">×</button>
+                
+                <button class="btn btn-num" data-val="4">4</button>
+                <button class="btn btn-num" data-val="5">5</button>
+                <button class="btn btn-num" data-val="6">6</button>
+                <button class="btn btn-op" data-action="subtract">−</button>
+                
+                <button class="btn btn-num" data-val="1">1</button>
+                <button class="btn btn-num" data-val="2">2</button>
+                <button class="btn btn-num" data-val="3">3</button>
+                <button class="btn btn-op" data-action="add">+</button>
+                
+                <button class="btn btn-func" data-action="sqrt">√</button>
+                <button class="btn btn-num" data-val="0">0</button>
+                <button class="btn btn-num" data-val=".">.</button>
+                <button class="btn btn-equal" data-action="compute">=</button>
+            </div>
+        </div>
+        
+        <div class="history-overlay" id="historyOverlay">
+            <div class="history-content">
+                <div class="history-header">
+                    <h2>Time Machine</h2>
+                    <div class="history-controls">
+                        <button class="text-btn" id="clearHistoryBtn">Clear History</button>
+                        <span class="hint">Move mouse away to close</span>
+                    </div>
+                </div>
+                
+                <div class="history-list" id="historyList">
+                    <div class="empty-state">
+                        <span class="empty-icon">🕑</span>
+                        <p>No calculations yet</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
